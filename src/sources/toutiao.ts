@@ -44,6 +44,7 @@ export const toutiao: Source = {
   name: '今日头条热榜',
   home: 'https://www.toutiao.com',
   icon: 'https://www.toutiao.com/favicon.ico',
+  color: '#f76b15',
   layout: 'rank',
   limit: 10,
   dedupe: false,
@@ -60,6 +61,7 @@ export const toutiao: Source = {
         title: x.Title,
         link: cleanLink(x.Url),
         rank: i + 1,
+        score: Number(x.HotValue) || undefined,
         badge: x.Label ? LABELS[x.Label] : undefined,
         stats: heat ? [{ icon: '🔥', text: heat }] : [],
       };

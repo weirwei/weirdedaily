@@ -78,6 +78,7 @@ export const weiboHot: Source = {
   name: '昨日热榜',
   home: 'https://weibo.com/hot/list/1028038899',
   icon: 'https://weibo.com/favicon.ico',
+  color: '#e93d82',
   layout: 'posts',
   limit: 6,
   dedupe: true,

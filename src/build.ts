@@ -35,7 +35,7 @@ async function collect(seen: Set<string>): Promise<Section[]> {
   const results = await Promise.allSettled(sources.map((s) => s.fetch()));
   return results.map((r, i): Section => {
     const src = sources[i];
-    const source = { id: src.id, name: src.name, home: src.home, icon: src.icon, layout: src.layout };
+    const source = { id: src.id, name: src.name, home: src.home, icon: src.icon, color: src.color, layout: src.layout };
     if (r.status === 'rejected') {
       const msg = r.reason instanceof Error ? r.reason.message : String(r.reason);
       console.error(`[${src.id}] 失败：${msg}`);

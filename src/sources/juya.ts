@@ -61,6 +61,7 @@ export const juya: Source = {
   name: '橘鸦 AI 早报',
   home: ORIGIN,
   icon: 'https://i0.hdslb.com/bfs/static/toy/app/juya-ai-daily/icon_29653_upload.png',
+  color: '#12a594',
   layout: 'digest',
   limit: 30,
   dedupe: true,

@@ -59,6 +59,7 @@ export const ithome: Source = {
   name: 'IT之家 · 日榜',
   home: 'https://www.ithome.com',
   icon: 'https://www.ithome.com/img/t.png',
+  color: '#3e63dd',
   layout: 'list',
   limit: 10,
   dedupe: true,

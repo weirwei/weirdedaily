@@ -3,7 +3,6 @@ export type Layout =
   | 'rank' // 排行榜：序号 + 词条 + 标签 + 热度（微博热搜）
   | 'product' // 产品卡片：图标 + 名称 + 票数 + 一句话介绍（Product Hunt）
   | 'list' // 文章列表：标题 + 摘要 + 元信息 + 右侧缩略图
-  | 'cards' // 大图卡片：封面 + 标题 + 摘要
   | 'posts' // 社交帖子：作者 + 正文 + 多图 + 互动数（热门微博）
   | 'digest'; // 分组简报：按 tags[0] 分组，标题 + 摘要（AI 早报）
 
@@ -37,6 +36,8 @@ export interface Entry {
   stats?: Stat[];
   badge?: { text: string; color: string };
   rank?: number;
+  /** 原始热度数值，排行版式用来画热度条 */
+  score?: number;
 }
 
 export interface Source {
@@ -44,6 +45,8 @@ export interface Source {
   name: string;
   home: string;
   icon: string;
+  /** 栏目主题色，用于编号、色条、徽章和热度条 */
+  color: string;
   layout: Layout;
   /** 每期最多展示几条 */
   limit: number;
@@ -56,7 +59,7 @@ export interface Source {
 }
 
 export interface Section {
-  source: Pick<Source, 'id' | 'name' | 'home' | 'icon' | 'layout'>;
+  source: Pick<Source, 'id' | 'name' | 'home' | 'icon' | 'color' | 'layout'>;
   entries: Entry[];
   links?: HeaderLink[];
   error?: string;

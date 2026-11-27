@@ -23,6 +23,7 @@ export const producthunt: Source = {
   name: 'Product Hunt 今日热榜',
   home: 'https://decohack.com',
   icon: 'https://decohack.com/apple-icon.png',
+  color: '#d6409f',
   layout: 'product',
   limit: 10,
   dedupe: true,

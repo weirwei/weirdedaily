@@ -24,6 +24,7 @@ export const weibo: Source = {
   name: '微博热搜',
   home: 'https://s.weibo.com/top/summary',
   icon: 'https://weibo.com/favicon.ico',
+  color: '#e5484d',
   layout: 'rank',
   limit: 10,
   dedupe: false,
@@ -44,6 +45,7 @@ export const weibo: Source = {
           title: x.note || x.word,
           link: `https://s.weibo.com/weibo?q=${encodeURIComponent(`#${x.word}#`)}`,
           rank: x.realpos ?? i + 1,
+          score: x.num,
           stats: x.num ? [{ icon: '', text: formatHeat(x.num) }] : [],
           badge: label ? { text: label, color: x.icon_desc_color || '#ff9406' } : undefined,
         };

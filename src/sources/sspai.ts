@@ -33,6 +33,7 @@ export const sspai: Source = {
   name: '少数派',
   home: 'https://sspai.com',
   icon: 'https://cdn-static.sspai.com/favicon/sspai.ico',
+  color: '#8e4ec6',
   layout: 'list',
   limit: 6,
   dedupe: true,
