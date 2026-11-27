@@ -1,0 +1,22 @@
+{
+  "name": "weirdedaily",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "把多个 RSS / JSON 源聚合成一份每日一期的 RSS 日报",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build": "node src/build.ts",
+    "serve": "node src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
