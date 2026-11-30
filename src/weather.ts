@@ -2,7 +2,8 @@
  * 顶部天气：两个免费、不需要 key 的数据源互相补位。
  * - 中国天气网 d1.weather.com.cn/weather_index/<城市编码>.html（要带 weather.com.cn 的 Referer）：
  *   返回几段 JS 变量。cityDZ = 今日天气文字和风力，dataSK = 实况和 AQI，dataZS = 生活指数，alarmDZ = 预警。
- * - Open-Meteo：当天最高 / 最低气温和降水概率。中国天气网的 cityDZ 在傍晚后会把最高温置为 999，所以温度以它为准。
+ * - Open-Meteo：当天最高 / 最低气温和降水概率，温度优先用它（中国天气网傍晚后最高温会变成 999）。
+ *   Open-Meteo 在国内服务器上偶尔超时，这时退回中国天气网的 temp / tempn。
  * 两个都失败时返回 undefined，日报照常出刊，只是不显示天气。
  */
 import { config } from './config.ts';
@@ -37,11 +38,15 @@ async function fromWeatherComCn() {
     headers: { Referer: 'http://www.weather.com.cn/' },
     timeoutMs: 10_000,
   });
-  const dz = jsVar<{ weatherinfo: { weather?: string; wd?: string; ws?: string } }>(src, 'cityDZ')?.weatherinfo;
+  const dz = jsVar<{ weatherinfo: { weather?: string; wd?: string; ws?: string; temp?: string; tempn?: string } }>(src, 'cityDZ')?.weatherinfo;
   const sk = jsVar<{ aqi?: string; weather?: string }>(src, 'dataSK');
   const zs = jsVar<{ zs: Record<string, string> }>(src, 'dataZS')?.zs;
   const alarm = jsVar<{ w: Array<Record<string, string>> }>(src, 'alarmDZ');
+  // cityDZ 的 temp 是当日最高温，傍晚后会变成 999；tempn 是最低温
+  const num = (v: string | undefined) => (v && v !== '999' && Number.isFinite(Number(v)) ? Math.round(Number(v)) : undefined);
   return {
+    high: num(dz?.temp),
+    low: num(dz?.tempn),
     text: dz?.weather || sk?.weather,
     wind: dz?.wd ? `${dz.wd} ${dz.ws ?? ''}`.trim() : undefined,
     aqi: sk?.aqi ? Number(sk.aqi) : undefined,
@@ -60,7 +65,7 @@ async function fromOpenMeteo() {
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
       `&timezone=${encodeURIComponent(config.timezone)}&forecast_days=1`,
-    { timeoutMs: 15_000 },
+    { timeoutMs: 25_000 },
   );
   const d = res.daily;
   return {
@@ -120,8 +125,8 @@ export async function fetchWeather(): Promise<Weather | undefined> {
     city: config.weather.city,
     text,
     icon: iconFor(text),
-    high: b?.high,
-    low: b?.low,
+    high: b?.high ?? a?.high,
+    low: b?.low ?? a?.low,
     rainChance: b?.rainChance,
     wind: a?.wind,
     aqi: a?.aqi,

@@ -41,7 +41,9 @@ export function renderPreviewPage(issue: Issue, all?: Issue[]): string {
 <title>${esc(issue.title)} · ${esc(config.title)}</title>
 <link rel="alternate" type="application/rss+xml" title="${esc(config.title)}" href="${config.siteUrl}/feed.xml">
 <style>${NNW_CSS}</style>
-<script>const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.classList.add(t);</script>
+<script>const t=new URLSearchParams(location.search).get('theme');if(t)document.documentElement.classList.add(t);
+// 与 NetNewsWire main.js 的 stripStyles 一致：删除行内的颜色、背景、字体等属性，预览才能反映阅读器里的真实效果
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('.articleBody [style]').forEach(el=>{for(const p of ['color','background','font','max-width','max-height','position','aspect-ratio'])el.style.removeProperty(p);});});</script>
 </head><body>
 ${nav}
 <div class="articleTitle"><h1><a href="#">${esc(issue.title)}</a></h1></div>
